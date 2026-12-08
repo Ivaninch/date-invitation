@@ -3,108 +3,139 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Приглашение</title>
+    <title>Приглашение на встречу</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-blue-50 flex items-center justify-center min-h-screen font-sans text-blue-900 overflow-hidden relative">
+<body class="bg-gradient-to-br from-slate-50 via-stone-50 to-teal-50 flex items-center justify-center min-h-screen font-sans text-slate-800 overflow-x-hidden relative py-8 px-4">
 
     <!-- Container for Emojis -->
-    <div id="emoji-container" class="absolute inset-0 pointer-events-none z-0 overflow-hidden hidden"></div>
+    <div id="emoji-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden hidden"></div>
 
     <!-- Screen 1 -->
-    <div id="screen-1" class="screen active relative z-10 bg-white p-8 md:p-12 rounded-3xl shadow-xl max-w-md w-[90%] text-center transform transition-all duration-500 scale-100 opacity-100">
-        <h1 class="text-2xl md:text-3xl font-bold mb-8 text-blue-800">Ты пойдешь со мной на встречу?</h1>
-        <div class="flex justify-center gap-4 relative h-16 w-full" id="btn-container-1">
-            <button id="btn-yes-1" class="px-8 py-3 bg-blue-500 hover:bg-blue-600 text-white rounded-full font-semibold transition-colors shadow-md text-lg z-20">Да</button>
-            <button id="btn-no" class="px-8 py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-full font-semibold shadow-md text-lg transition-transform duration-200 z-20 absolute">Нет</button>
+    <div id="screen-1" class="screen active relative z-10 bg-white/95 backdrop-blur-sm p-7 md:p-10 rounded-3xl shadow-lg shadow-slate-200/70 border border-slate-100 max-w-md w-full text-center transform transition-all duration-300 scale-100 opacity-100">
+        <div class="text-4xl mb-4">👋</div>
+        <h1 class="text-2xl md:text-3xl font-bold mb-3 text-slate-800 leading-snug">Пойдём встретимся и классно проведём время?</h1>
+        <p class="text-slate-500 text-sm md:text-base mb-8">Небольшое приглашение на дружескую встречу</p>
+        <div class="flex items-center justify-center gap-4 min-h-[56px] w-full" id="btn-container-1">
+            <button id="btn-yes-1" class="px-8 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-full font-semibold transition-colors shadow-sm text-base md:text-lg z-20 cursor-pointer">Да, давай</button>
+            <button id="btn-no" class="px-8 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-full font-semibold shadow-sm text-base md:text-lg transition-all duration-150 z-20 cursor-pointer">Нет</button>
         </div>
     </div>
 
     <!-- Screen 2 -->
-    <div id="screen-2" class="screen hidden absolute z-10 bg-white p-8 md:p-12 rounded-3xl shadow-xl max-w-md w-[90%] text-center transform transition-all duration-500 scale-95 opacity-0">
-        <h1 class="text-xl md:text-2xl font-bold mb-8 text-blue-800">Подожди, ты действительно сказала да? Я был готов, что скажешь 'нет' ахах</h1>
-        <button id="btn-yes-2" class="px-8 py-3 bg-blue-500 hover:bg-blue-600 text-white rounded-full font-semibold transition-colors shadow-md text-lg">Да Да Да</button>
+    <div id="screen-2" class="screen hidden absolute z-10 bg-white/95 backdrop-blur-sm p-7 md:p-10 rounded-3xl shadow-lg shadow-slate-200/70 border border-slate-100 max-w-md w-full text-center transform transition-all duration-300 scale-95 opacity-0">
+        <div class="text-4xl mb-4">🙌</div>
+        <h1 class="text-2xl md:text-3xl font-bold mb-3 text-slate-800">Отлично, договорились!</h1>
+        <p class="text-slate-500 text-base mb-8 leading-relaxed">Давай сразу подберём удобное время и формат, чтобы всё прошло спокойно и без суеты.</p>
+        <button id="btn-yes-2" class="px-8 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-full font-semibold transition-colors shadow-sm text-base md:text-lg cursor-pointer">Выбрать детали</button>
     </div>
 
     <!-- Screen 3 -->
-    <div id="screen-3" class="screen hidden absolute z-10 bg-white p-8 md:p-12 rounded-3xl shadow-xl max-w-md w-[90%] text-center transform transition-all duration-500 scale-95 opacity-0">
-        <h1 class="text-2xl md:text-3xl font-bold mb-6 text-blue-800">И так... Когда ты свободна?</h1>
-        <div class="flex flex-col gap-4 mb-8 text-left">
+    <div id="screen-3" class="screen hidden absolute z-10 bg-white/95 backdrop-blur-sm p-7 md:p-10 rounded-3xl shadow-lg shadow-slate-200/70 border border-slate-100 max-w-md w-full text-center transform transition-all duration-300 scale-95 opacity-0">
+        <h1 class="text-2xl md:text-3xl font-bold mb-2 text-slate-800">Когда тебе удобно? 📅</h1>
+        <p class="text-slate-500 text-sm mb-6">Выбери подходящий день и время (с 18:30)</p>
+        <div class="flex flex-col gap-4 mb-6 text-left">
             <div>
-                <label class="block text-sm font-medium text-blue-700 mb-1">Дата</label>
-                <input type="date" id="date-input" min="2026-10-12" class="w-full px-4 py-2 border-2 border-blue-200 rounded-xl focus:outline-none focus:border-blue-500 bg-blue-50 text-blue-900 transition-colors">
+                <label for="date-input" class="block text-sm font-medium text-slate-600 mb-1.5">Дата</label>
+                <input type="date" id="date-input" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100 bg-slate-50 text-slate-800 transition-colors">
             </div>
             <div>
-                <label class="block text-sm font-medium text-blue-700 mb-1">Время</label>
-                <input type="time" id="time-input" min="18:30" class="w-full px-4 py-2 border-2 border-blue-200 rounded-xl focus:outline-none focus:border-blue-500 bg-blue-50 text-blue-900 transition-colors">
+                <label for="time-input" class="block text-sm font-medium text-slate-600 mb-1.5">Время (не раньше 18:30)</label>
+                <input type="time" id="time-input" min="18:30" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100 bg-slate-50 text-slate-800 transition-colors">
             </div>
-            <p id="datetime-error" class="text-red-500 text-sm hidden">Пожалуйста, выбери дату и время!</p>
+            <p id="datetime-error" class="text-rose-500 text-sm hidden">Пожалуйста, выбери дату и время!</p>
         </div>
-        <button id="btn-next-3" class="px-8 py-3 bg-blue-500 hover:bg-blue-600 text-white rounded-full font-semibold transition-colors shadow-md text-lg w-full">Дальше</button>
+        <button id="btn-next-3" class="px-8 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-full font-semibold transition-colors shadow-sm text-base md:text-lg w-full cursor-pointer">Дальше</button>
     </div>
 
     <!-- Screen 4 -->
-    <div id="screen-4" class="screen hidden absolute z-10 bg-white p-8 md:p-12 rounded-3xl shadow-xl max-w-lg w-[90%] text-center transform transition-all duration-500 scale-95 opacity-0">
-        <h1 class="text-2xl md:text-3xl font-bold mb-6 text-blue-800">Что ты хочешь?</h1>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-6">
-            <div class="food-card cursor-pointer p-4 rounded-2xl border-2 border-blue-100 hover:border-blue-400 hover:bg-blue-50 transition-all text-center" data-food="Пицца">
-                <div class="text-4xl mb-2">🍕</div>
-                <div class="font-medium text-blue-800">Пицца</div>
+    <div id="screen-4" class="screen hidden absolute z-10 bg-white/95 backdrop-blur-sm p-6 md:p-9 rounded-3xl shadow-lg shadow-slate-200/70 border border-slate-100 max-w-xl w-full text-center transform transition-all duration-300 scale-95 opacity-0">
+        <h1 class="text-2xl md:text-3xl font-bold mb-2 text-slate-800">Чем займёмся?</h1>
+        <p class="text-slate-500 text-sm mb-6">Выбери вариант или предложи свою идею</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-5">
+            <div class="food-card cursor-pointer p-3.5 rounded-2xl border border-slate-200 hover:border-teal-400 hover:bg-teal-50/60 transition-all text-center" data-food="Пицца">
+                <div class="text-3xl mb-1.5">🍕</div>
+                <div class="font-medium text-slate-700 text-sm md:text-base">Пицца</div>
             </div>
-            <div class="food-card cursor-pointer p-4 rounded-2xl border-2 border-blue-100 hover:border-blue-400 hover:bg-blue-50 transition-all text-center" data-food="Суши">
-                <div class="text-4xl mb-2">🍱</div>
-                <div class="font-medium text-blue-800">Суши</div>
+            <div class="food-card cursor-pointer p-3.5 rounded-2xl border border-slate-200 hover:border-teal-400 hover:bg-teal-50/60 transition-all text-center" data-food="Суши">
+                <div class="text-3xl mb-1.5">🍱</div>
+                <div class="font-medium text-slate-700 text-sm md:text-base">Суши</div>
             </div>
-            <div class="food-card cursor-pointer p-4 rounded-2xl border-2 border-blue-100 hover:border-blue-400 hover:bg-blue-50 transition-all text-center" data-food="Бургер">
-                <div class="text-4xl mb-2">🍔</div>
-                <div class="font-medium text-blue-800">Бургер</div>
+            <div class="food-card cursor-pointer p-3.5 rounded-2xl border border-slate-200 hover:border-teal-400 hover:bg-teal-50/60 transition-all text-center" data-food="Бургер">
+                <div class="text-3xl mb-1.5">🍔</div>
+                <div class="font-medium text-slate-700 text-sm md:text-base">Бургер</div>
             </div>
-            <div class="food-card cursor-pointer p-4 rounded-2xl border-2 border-blue-100 hover:border-blue-400 hover:bg-blue-50 transition-all text-center" data-food="Паста">
-                <div class="text-4xl mb-2">🍝</div>
-                <div class="font-medium text-blue-800">Паста</div>
+            <div class="food-card cursor-pointer p-3.5 rounded-2xl border border-slate-200 hover:border-teal-400 hover:bg-teal-50/60 transition-all text-center" data-food="Паста">
+                <div class="text-3xl mb-1.5">🍝</div>
+                <div class="font-medium text-slate-700 text-sm md:text-base">Паста</div>
             </div>
-            <div class="food-card cursor-pointer p-4 rounded-2xl border-2 border-blue-100 hover:border-blue-400 hover:bg-blue-50 transition-all text-center" data-food="Ролтон">
-                <div class="text-4xl mb-2">🍜</div>
-                <div class="font-medium text-blue-800">Ролтон</div>
+            <div class="food-card cursor-pointer p-3.5 rounded-2xl border border-slate-200 hover:border-teal-400 hover:bg-teal-50/60 transition-all text-center" data-food="Кофе">
+                <div class="text-3xl mb-1.5">☕</div>
+                <div class="font-medium text-slate-700 text-sm md:text-base">Кофе</div>
             </div>
-            <div class="food-card cursor-pointer p-4 rounded-2xl border-2 border-blue-100 hover:border-blue-400 hover:bg-blue-50 transition-all text-center" data-food="Рамен">
-                <div class="text-4xl mb-2">🍜</div>
-                <div class="font-medium text-blue-800">Рамен</div>
+            <div class="food-card cursor-pointer p-3.5 rounded-2xl border border-slate-200 hover:border-teal-400 hover:bg-teal-50/60 transition-all text-center" data-food="Кино">
+                <div class="text-3xl mb-1.5">🎬</div>
+                <div class="font-medium text-slate-700 text-sm md:text-base">Кино</div>
             </div>
-            <div class="food-card cursor-pointer p-4 rounded-2xl border-2 border-blue-100 hover:border-blue-400 hover:bg-blue-50 transition-all text-center" data-food="Прогулка">
-                <div class="text-4xl mb-2">🚶‍♀️🌳</div>
-                <div class="font-medium text-blue-800">Прогулка</div>
+            <div class="food-card cursor-pointer p-3.5 rounded-2xl border border-slate-200 hover:border-teal-400 hover:bg-teal-50/60 transition-all text-center" data-food="Настолки">
+                <div class="text-3xl mb-1.5">🎲</div>
+                <div class="font-medium text-slate-700 text-sm md:text-base">Настолки</div>
             </div>
-            <div class="food-card cursor-pointer p-4 rounded-2xl border-2 border-blue-100 hover:border-blue-400 hover:bg-blue-50 transition-all text-center" data-food="Парк аттракционов">
-                <div class="text-4xl mb-2">🎡🎢</div>
-                <div class="font-medium text-blue-800">Парк аттракционов</div>
+            <div class="food-card cursor-pointer p-3.5 rounded-2xl border border-slate-200 hover:border-teal-400 hover:bg-teal-50/60 transition-all text-center" data-food="Бар">
+                <div class="text-3xl mb-1.5">🍻</div>
+                <div class="font-medium text-slate-700 text-sm md:text-base">Бар</div>
+            </div>
+            <div class="food-card cursor-pointer p-3.5 rounded-2xl border border-slate-200 hover:border-teal-400 hover:bg-teal-50/60 transition-all text-center" data-food="Прогулка">
+                <div class="text-3xl mb-1.5">🌳</div>
+                <div class="font-medium text-slate-700 text-sm md:text-base">Прогулка</div>
+            </div>
+            <div class="food-card cursor-pointer p-3.5 rounded-2xl border border-slate-200 hover:border-teal-400 hover:bg-teal-50/60 transition-all text-center" data-food="Парк аттракционов">
+                <div class="text-3xl mb-1.5">🎡</div>
+                <div class="font-medium text-slate-700 text-sm md:text-base">Парк аттракционов</div>
+            </div>
+            <div id="custom-food-card" class="food-card col-span-2 sm:col-span-2 cursor-pointer p-3.5 rounded-2xl border border-dashed border-slate-300 hover:border-teal-400 hover:bg-teal-50/60 transition-all flex items-center justify-center gap-2.5" data-food="custom">
+                <span class="text-2xl">✍️</span>
+                <span class="font-medium text-slate-700 text-sm md:text-base">Свой вариант</span>
             </div>
         </div>
+
+        <!-- Custom Activity Input -->
+        <div id="custom-food-box" class="hidden flex-col gap-3 mb-4 text-left">
+            <input type="text" id="custom-food-input" placeholder="Напиши свою идею..." class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100 bg-slate-50 text-slate-800 transition-colors">
+            <button id="btn-next-custom" disabled class="px-8 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-full font-semibold transition-colors shadow-sm text-base w-full opacity-50 cursor-not-allowed">Продолжить</button>
+        </div>
+
+        <button id="btn-back-4" type="button" class="text-sm text-slate-400 hover:text-slate-600 transition-colors cursor-pointer">← Изменить дату и время</button>
     </div>
 
     <!-- Screen Location -->
-    <div id="screen-location" class="screen hidden absolute z-10 bg-white p-8 md:p-12 rounded-3xl shadow-xl max-w-md w-[90%] text-center transform transition-all duration-500 scale-95 opacity-0">
-        <h1 id="location-title" class="text-2xl md:text-3xl font-bold mb-6 text-blue-800">Куда за тобой заехать? 🚗</h1>
+    <div id="screen-location" class="screen hidden absolute z-10 bg-white/95 backdrop-blur-sm p-7 md:p-10 rounded-3xl shadow-lg shadow-slate-200/70 border border-slate-100 max-w-md w-full text-center transform transition-all duration-300 scale-95 opacity-0">
+        <h1 id="location-title" class="text-2xl md:text-3xl font-bold mb-2 text-slate-800">Куда за тобой заехать? 🚗</h1>
+        <p id="location-subtitle" class="text-slate-500 text-sm mb-6">Укажи адрес, ориентир или назначь место встречи</p>
         <div class="flex flex-col gap-4 text-left">
-            <input type="text" id="location-input" placeholder="Введи адрес или ориентир..." class="w-full px-4 py-2 border-2 border-blue-200 rounded-xl focus:outline-none focus:border-blue-500 bg-blue-50 text-blue-900 transition-colors">
+            <input type="text" id="location-input" placeholder="Введи адрес или ориентир..." class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100 bg-slate-50 text-slate-800 transition-colors">
 
-            <label class="flex items-center gap-2 text-sm font-medium text-blue-700 cursor-pointer mt-2">
-                <input type="checkbox" id="location-toggle" class="w-4 h-4 text-blue-600 bg-blue-50 border-blue-300 rounded focus:ring-blue-500">
+            <label class="flex items-center gap-2.5 text-sm font-medium text-slate-600 cursor-pointer mt-1 select-none">
+                <input type="checkbox" id="location-toggle" class="w-4 h-4 accent-teal-600 rounded">
                 <span>Назначить место встречи вместо этого</span>
             </label>
 
-            <button id="btn-next-location" disabled class="px-8 py-3 mt-4 bg-blue-500 text-white rounded-full font-semibold transition-colors shadow-md text-lg w-full opacity-50 cursor-not-allowed">Продолжить</button>
+            <button id="btn-next-location" disabled class="px-8 py-3 mt-2 bg-teal-600 hover:bg-teal-700 text-white rounded-full font-semibold transition-colors shadow-sm text-base md:text-lg w-full opacity-50 cursor-not-allowed">Подтвердить</button>
+            <button id="btn-back-location" type="button" class="text-sm text-slate-400 hover:text-slate-600 transition-colors text-center cursor-pointer">← Изменить формат встречи</button>
         </div>
     </div>
 
     <!-- Screen 5 -->
-    <div id="screen-5" class="screen hidden absolute z-10 bg-white p-8 md:p-12 rounded-3xl shadow-xl max-w-md w-[90%] text-center transform transition-all duration-500 scale-95 opacity-0">
-        <h1 class="text-2xl md:text-3xl font-bold mb-6 text-blue-800">Рад, что не отказалась 💙</h1>
-        <p class="text-lg text-blue-700 leading-relaxed">
-            Будь готова к <span id="final-date" class="font-bold"></span> в <span id="final-time" class="font-bold"></span>, <span id="final-location-status" class="font-bold"></span>!<br><br>
-            Выбранный вариант: <span id="final-food" class="font-bold"></span>
-        </p>
+    <div id="screen-5" class="screen hidden absolute z-10 bg-white/95 backdrop-blur-sm p-7 md:p-10 rounded-3xl shadow-lg shadow-slate-200/70 border border-slate-100 max-w-md w-full text-center transform transition-all duration-300 scale-95 opacity-0">
+        <div class="text-4xl mb-4">🤝</div>
+        <h1 class="text-2xl md:text-3xl font-bold mb-3 text-slate-800">Договорились, буду ждать!</h1>
+        <p class="text-slate-500 text-sm mb-6">Ответ уже отправлен — до скорой встречи ✨</p>
+        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-100 text-left space-y-2.5 text-slate-700 text-sm md:text-base">
+            <div>📅 <span class="text-slate-500">Когда:</span> <span id="final-date" class="font-semibold text-slate-800"></span> в <span id="final-time" class="font-semibold text-slate-800"></span></div>
+            <div>🎯 <span class="text-slate-500">План:</span> <span id="final-food" class="font-semibold text-slate-800"></span></div>
+            <div>📍 <span id="final-location-status" class="font-semibold text-slate-800"></span></div>
+        </div>
     </div>
 
     <script src="script.js"></script>
